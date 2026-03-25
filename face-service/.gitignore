@@ -1,0 +1,5 @@
+__pycache__/
+venv/
+yolov8n.pt
+debug_audio/
+app/.env
