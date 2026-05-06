@@ -8,7 +8,7 @@ def extract_face_embedding(image_bytes: bytes):
     # bytes → numpy image
     np_img = np.frombuffer(image_bytes, np.uint8)
     img = cv2.imdecode(np_img, cv2.IMREAD_COLOR)
-
+    
     if img is None:
         raise ValueError("Invalid image")
 

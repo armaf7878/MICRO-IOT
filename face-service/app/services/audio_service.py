@@ -31,13 +31,13 @@ def speech_to_text_service(audio: UploadFile, old_conversation:list):
             "role": "user",
             "content": text
         })    
-
+        
         print("debug 1")
         response =  openAI_init.responses.create(
             prompt={
                     "id": "pmpt_6978b546d3088196a4c6af55035bfcd90dc838f3d07ac89e",
-                    "version": "5"
-            },
+                    "version": "7"
+            },  
             input=old_conversation
         )
         print(response.output_text)
@@ -58,10 +58,8 @@ def speech_to_text_service(audio: UploadFile, old_conversation:list):
             framerate = wf.getframerate()
             n_frames = wf.getnframes()
 
-            # Đọc tất cả frames (PCM raw)
             frames = wf.readframes(n_frames)
 
-            # Encode PCM thành Base64
             pcm_b64 = base64.b64encode(frames).decode('utf-8')
         
         torch.cuda.empty_cache()
@@ -69,7 +67,7 @@ def speech_to_text_service(audio: UploadFile, old_conversation:list):
         print("Reserved:", torch.cuda.memory_reserved()/1024**2)
         return {
             "response": response.output_text,
-            "question": text,
+            "question": text, 
             "n_channels": n_channels,
             "sampwidth": sampwidth,
             "framerate": framerate,
